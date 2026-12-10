@@ -66,3 +66,7 @@ rsvg-convert -h 80 branding/logo_dark.svg -o branding/logo_dark.png
 ```
 
 The theme also keeps the full logo in the desktop header when scrolled (`home-logo-minimized` transformer), so `logo_small` mostly matters on mobile.
+
+## After a Discourse upgrade
+
+Open `/auth/speckle` signed out and check the sign-in interstitial still shows the Speckle card and, below it, "Other ways to log in". That link lives in `common/footer.html`, hidden unless the page's `.omniauth-confirm` markup is present, so a core markup change hides it silently.

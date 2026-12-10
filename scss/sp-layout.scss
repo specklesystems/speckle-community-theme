@@ -260,6 +260,136 @@
   }
 }
 
+// --- Sign-in interstitial (GET /auth/<provider>) ----------------------------
+// Core's server-rendered confirm page (no_ember layout) ships Discourse's own
+// purple brand. Restyle it as frontend-3's auth card: forum mark + name at the
+// top (layouts/auth.vue), 24px bold title, full-width primary button. The
+// "plug / Secure authentication" row repeats the title, so it goes.
+// common/footer.html carries "Other ways to log in"; it is `hidden` and only
+// this page shows it, so a selector miss hides it rather than leaking it.
+
+body.no-ember:has(.omniauth-confirm) {
+  background: var(--sp-surface-0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 48px 16px;
+  font-family: var(--font-family);
+
+  #main,
+  #main-outlet {
+    flex: none;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .sp-omniauth-alt[hidden] {
+    display: block;
+  }
+}
+
+body.no-ember .omniauth-confirm {
+  box-sizing: border-box;
+  max-width: 448px;
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-bg);
+  box-shadow: var(--sp-shadow-sm);
+
+  .omniauth-confirm__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    height: 32px;
+    margin: 0 0 24px;
+    background: none;
+
+    svg {
+      display: none;
+    }
+    &::before {
+      content: "";
+      width: 32px;
+      height: 32px;
+      background: url($sp-forum-mark) center / contain no-repeat;
+    }
+    &::after {
+      content: "Speckle Community";
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sp-text-highlighted);
+    }
+  }
+  .omniauth-confirm__title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--sp-text-highlighted);
+    margin: 0 0 8px;
+  }
+  // Toned, not muted: it is the only line saying Continue leaves the forum
+  .omniauth-confirm__subtitle {
+    font-size: 14px;
+    color: var(--sp-text-toned);
+    margin: 0 0 24px;
+  }
+  .omniauth-confirm__card {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .omniauth-confirm__provider-info {
+    display: none;
+  }
+  .omniauth-confirm__continue-btn {
+    width: 100%;
+    min-height: 36px;
+    justify-content: center;
+    border-radius: var(--sp-radius-md);
+    background: var(--sp-primary);
+    color: var(--sp-text-inverted);
+    font-size: 14px;
+    font-weight: 500;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--sp-primary-hover);
+      color: var(--sp-text-inverted);
+    }
+  }
+  // Core's "You will be signed into …" is untrue when the email matches no
+  // forum account (a new one is made), so the theme footer says it instead.
+  .omniauth-confirm__footer {
+    display: none;
+  }
+}
+
+body.no-ember .sp-omniauth-alt {
+  font-size: 13px;
+  color: var(--sp-text-muted);
+  margin: 16px 0 0;
+  text-align: center;
+
+  p {
+    margin: 0 0 4px;
+  }
+  a {
+    color: var(--sp-primary);
+  }
+}
+
 // Preview notice
 .alert.alert-info.preview-theme,
 #main-outlet > .alert-info:first-child {
