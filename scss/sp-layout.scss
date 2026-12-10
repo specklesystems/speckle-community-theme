@@ -262,11 +262,11 @@
 
 // --- Sign-in interstitial (GET /auth/<provider>) ----------------------------
 // Core's server-rendered confirm page (no_ember layout) ships Discourse's own
-// purple brand. Restyle it as frontend-3's auth card: forum mark + name at the
-// top (layouts/auth.vue), 24px bold title, full-width primary button. The
-// "plug / Secure authentication" row repeats the title, so it goes.
-// common/footer.html carries "Other ways to log in"; it is `hidden` and only
-// this page shows it, so a selector miss hides it rather than leaking it.
+// purple brand; frontend-3's layouts/auth.vue is the reference. The provider
+// row repeats the title, so it goes. common/footer.html carries "Other ways to
+// log in" as `hidden`, revealed only here, so a selector miss hides it rather
+// than leaking it onto every page. Core's footnote is hidden in the same :has()
+// block, so a browser without :has() keeps core's line instead of losing both.
 
 body.no-ember:has(.omniauth-confirm) {
   background: var(--sp-surface-0);
@@ -290,6 +290,11 @@ body.no-ember:has(.omniauth-confirm) {
   .sp-omniauth-alt[hidden] {
     display: block;
   }
+  // Core's "You will be signed into …" is untrue when the email matches no
+  // forum account (a new one is made); the theme footer says what happens.
+  .omniauth-confirm__footer {
+    display: none;
+  }
 }
 
 body.no-ember .omniauth-confirm {
@@ -301,7 +306,7 @@ body.no-ember .omniauth-confirm {
   padding: 32px;
   border: 1px solid var(--sp-border);
   border-radius: var(--sp-radius-lg);
-  background: var(--sp-bg);
+  background: var(--sp-surface-2);
   box-shadow: var(--sp-shadow-sm);
 
   .omniauth-confirm__logo {
@@ -330,7 +335,7 @@ body.no-ember .omniauth-confirm {
     }
   }
   .omniauth-confirm__title {
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.25;
     color: var(--sp-text-highlighted);
@@ -338,7 +343,7 @@ body.no-ember .omniauth-confirm {
   }
   // Toned, not muted: it is the only line saying Continue leaves the forum
   .omniauth-confirm__subtitle {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--sp-text-toned);
     margin: 0 0 24px;
   }
@@ -353,6 +358,8 @@ body.no-ember .omniauth-confirm {
   .omniauth-confirm__provider-info {
     display: none;
   }
+  // frontend-3's sign-in buttons are UButton size="lg" block (pages/authn),
+  // a step up from the 32px default controls.
   .omniauth-confirm__continue-btn {
     width: 100%;
     min-height: 36px;
@@ -368,11 +375,6 @@ body.no-ember .omniauth-confirm {
       background: var(--sp-primary-hover);
       color: var(--sp-text-inverted);
     }
-  }
-  // Core's "You will be signed into …" is untrue when the email matches no
-  // forum account (a new one is made), so the theme footer says it instead.
-  .omniauth-confirm__footer {
-    display: none;
   }
 }
 
