@@ -37,6 +37,7 @@
     }
   },
   "assets": {
-    "icons-sprite": "assets/icons-sprite.svg"
+    "icons-sprite": "assets/icons-sprite.svg",
+    "sp-forum-mark": "branding/favicon.svg"
   }
 }

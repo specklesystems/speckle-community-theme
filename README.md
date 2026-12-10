@@ -10,7 +10,8 @@ Installed on the forum as theme **#12 "Speckle"**, from this repo (`main`). Site
 | Path | What |
 | --- | --- |
 | `common/color_definitions.scss` | `--sp-*` tokens, light/dark via `dark-light-choose` (per colour scheme) |
-| `about.json` | Speckle Light / Speckle Dark colour schemes |
+| `about.json` | Speckle Light / Speckle Dark colour schemes; theme assets (icon sprite, `sp-forum-mark` for the sign-in interstitial) |
+| `common/footer.html` | "Other ways to log in" block for the sign-in interstitial; `hidden` on every other page |
 | `scss/` | One `sp-`prefixed partial per surface: base, controls, header, sidebar, layout, topic-list, categories, topic, cooked, composer, overlays, user, admin, responsive |
 | `javascripts/` | Header "Open Speckle" button, `speckle-full-bleed` body class |
 | `settings.yml` | App button label/URL, full-bleed layout toggle |
@@ -66,3 +67,7 @@ rsvg-convert -h 80 branding/logo_dark.svg -o branding/logo_dark.png
 ```
 
 The theme also keeps the full logo in the desktop header when scrolled (`home-logo-minimized` transformer), so `logo_small` mostly matters on mobile.
+
+## After a Discourse upgrade
+
+Open `/auth/speckle` signed out and check the sign-in interstitial still shows the Speckle card and, below it, "Other ways to log in". That link lives in `common/footer.html`, hidden unless the page's `.omniauth-confirm` markup is present, so a core markup change hides it silently.

@@ -260,6 +260,138 @@
   }
 }
 
+// --- Sign-in interstitial (GET /auth/<provider>) ----------------------------
+// Core's server-rendered confirm page (no_ember layout) ships Discourse's own
+// purple brand; frontend-3's layouts/auth.vue is the reference. The provider
+// row repeats the title, so it goes. common/footer.html carries "Other ways to
+// log in" as `hidden`, revealed only here, so a selector miss hides it rather
+// than leaking it onto every page. Core's footnote is hidden in the same :has()
+// block, so a browser without :has() keeps core's line instead of losing both.
+
+body.no-ember:has(.omniauth-confirm) {
+  background: var(--sp-surface-0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 48px 16px;
+  font-family: var(--font-family);
+
+  #main,
+  #main-outlet {
+    flex: none;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .sp-omniauth-alt[hidden] {
+    display: block;
+  }
+  // Core's "You will be signed into …" is untrue when the email matches no
+  // forum account (a new one is made); the theme footer says what happens.
+  .omniauth-confirm__footer {
+    display: none;
+  }
+}
+
+body.no-ember .omniauth-confirm {
+  box-sizing: border-box;
+  max-width: 448px;
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-surface-2);
+  box-shadow: var(--sp-shadow-sm);
+
+  .omniauth-confirm__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    height: 32px;
+    margin: 0 0 24px;
+    background: none;
+
+    svg {
+      display: none;
+    }
+    &::before {
+      content: "";
+      width: 32px;
+      height: 32px;
+      background: url($sp-forum-mark) center / contain no-repeat;
+    }
+    &::after {
+      content: "Speckle Community";
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sp-text-highlighted);
+    }
+  }
+  .omniauth-confirm__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--sp-text-highlighted);
+    margin: 0 0 8px;
+  }
+  // Toned, not muted: it is the only line saying Continue leaves the forum
+  .omniauth-confirm__subtitle {
+    font-size: 0.875rem;
+    color: var(--sp-text-toned);
+    margin: 0 0 24px;
+  }
+  .omniauth-confirm__card {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .omniauth-confirm__provider-info {
+    display: none;
+  }
+  // frontend-3's sign-in buttons are UButton size="lg" block (pages/authn),
+  // a step up from the 32px default controls.
+  .omniauth-confirm__continue-btn {
+    width: 100%;
+    min-height: 36px;
+    justify-content: center;
+    border-radius: var(--sp-radius-md);
+    background: var(--sp-primary);
+    color: var(--sp-text-inverted);
+    font-size: 14px;
+    font-weight: 500;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--sp-primary-hover);
+      color: var(--sp-text-inverted);
+    }
+  }
+}
+
+body.no-ember .sp-omniauth-alt {
+  font-size: 13px;
+  color: var(--sp-text-muted);
+  margin: 16px 0 0;
+  text-align: center;
+
+  p {
+    margin: 0 0 4px;
+  }
+  a {
+    color: var(--sp-primary);
+  }
+}
+
 // Preview notice
 .alert.alert-info.preview-theme,
 #main-outlet > .alert-info:first-child {
