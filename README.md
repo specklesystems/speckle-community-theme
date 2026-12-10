@@ -27,10 +27,11 @@ Phones are handled responsively rather than by Discourse's mobile/desktop view, 
 
 ## Update the live theme
 
-1. Commit and push to `main`.
-2. Admin → Customize → Themes → Speckle → **Check for updates** → **Update**.
+1. Branch, raise `theme_version` in `about.json` (x.y.z: y for anything people notice, z for fixes), open a PR. The Version check fails until it's higher than `main`'s.
+2. Merge the PR.
+3. Admin → Customize → Themes → Speckle → **Check for updates** → **Update**.
 
-Discourse checks for updates periodically but never applies them on its own, so step 2 is the deploy.
+Discourse checks for updates periodically but never applies them on its own, so step 3 is the deploy.
 `./build.sh` still produces `.dist/speckle-theme.zip` for an emergency manual upload.
 
 ## Live configuration (10 Nov 2026)
