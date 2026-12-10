@@ -20,7 +20,7 @@ Partials must keep the `sp-` prefix: Discourse resolves theme `@import`s against
 Two size systems: UI chrome is px at frontend-3 sizes, so it holds steady whatever the reader's text-size preference; copy is rem on Discourse's own text-size scale (Normal = 16px root), so readers can enlarge it. At Normal, copy reads ~10% larger than frontend-3 (forum feedback, Nov 2026): topic titles 16px, excerpts and descriptions 14px, post body 16px.
 
 Light and dark are the same rules: every colour is a `--sp-*` token resolved per scheme in `color_definitions.scss`, mirroring frontend-3's light/dark values (zinc-900 page, darker sidebar, blue-400 primary with dark text in dark).
-The search-banner component shows on discovery pages only.
+Core's welcome banner (`enable_welcome_banner`, set on the Speckle theme) shows on discovery pages only; it replaced the discourse-search-banner component, now disabled.
 
 Phones are handled responsively rather than by Discourse's mobile/desktop view, because that view comes from the user agent and iPads or "Request Desktop Website" get desktop view on a phone-sized screen. `sp-responsive.scss` keys layout on width (≤767px) and touch sizing on `pointer: coarse` (44px post controls, 16px fields so iOS doesn't zoom); at narrow widths desktop view restacks the topic list the way mobile view does.
 

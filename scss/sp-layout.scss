@@ -158,41 +158,6 @@
   background: var(--sp-bg-muted);
 }
 
-// --- discourse-search-banner component ------------------------------------
-// Page-header scale rather than hero scale; hidden on topic pages.
-
-.custom-search-banner {
-  .custom-search-banner-wrap {
-    padding: 8px 0 24px;
-    max-width: 640px;
-  }
-  h1 {
-    font-size: 28px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--sp-text-highlighted);
-    margin-bottom: 4px;
-  }
-  p {
-    font-size: 0.9375rem;
-    color: var(--sp-text-muted);
-    margin-bottom: 16px;
-  }
-  .search-menu .search-input,
-  .search-input {
-    min-height: 40px;
-    box-shadow: var(--sp-shadow-xs);
-  }
-}
-
-// Discovery pages only (topic lists, categories) — not topics, profiles, prefs
-.custom-search-banner {
-  display: none;
-}
-body[class*="navigation-"] .custom-search-banner {
-  display: block;
-}
-
 // Preview notice
 .alert.alert-info.preview-theme,
 #main-outlet > .alert-info:first-child {
