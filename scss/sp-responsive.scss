@@ -65,6 +65,17 @@
 // --- Narrow viewports ------------------------------------------------------
 
 @media (max-width: 767px) {
+  // Welcome banner: frontend-3 drops to text-xl at narrow widths
+  .welcome-banner .welcome-banner__wrap {
+    padding: 8px 0 16px;
+  }
+  .welcome-banner .welcome-banner__title {
+    font-size: 20px;
+  }
+  .welcome-banner .search-menu.welcome-banner__search-menu {
+    margin-top: 12px;
+  }
+
   // Notched phones in landscape: keep header content out of the cutout
   .d-header-wrap .d-header > .wrap {
     padding-left: max(12px, env(safe-area-inset-left));

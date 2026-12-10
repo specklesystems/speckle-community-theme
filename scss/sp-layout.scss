@@ -158,6 +158,40 @@
   background: var(--sp-bg-muted);
 }
 
+// --- Core welcome banner --------------------------------------------------
+// frontend-3's welcome block (components/magic/Welcome.vue): centred,
+// text-3xl semibold tight title, text-sm muted line, controls at UI size.
+
+.welcome-banner .welcome-banner__wrap {
+  padding: 24px 0 32px;
+  text-align: center;
+}
+.welcome-banner .welcome-banner__title {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--sp-text-highlighted);
+  margin-bottom: 0;
+}
+.welcome-banner .welcome-banner__subheader {
+  font-size: 14px;
+  color: var(--sp-text-muted);
+  max-width: 448px;
+  margin: 8px auto 0;
+}
+.welcome-banner .search-menu.welcome-banner__search-menu {
+  margin-top: 20px;
+  .search-input {
+    height: 32px;
+    border-radius: 6px;
+    box-shadow: var(--sp-shadow-xs);
+  }
+  .search-input input.search-term__input {
+    font-size: 13px;
+  }
+}
+
 // Preview notice
 .alert.alert-info.preview-theme,
 #main-outlet > .alert-info:first-child {
