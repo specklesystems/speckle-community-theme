@@ -76,6 +76,12 @@
     margin-top: 12px;
   }
 
+  // Two-factor card: keep a gutter and room for six 44px code slots at 360px
+  #main-outlet:has(> form.totp-token, > form.backup-code-token, > #security-key) {
+    margin: 16px 12px 0;
+    padding: 24px 16px;
+  }
+
   // Notched phones in landscape: keep header content out of the cutout
   .d-header-wrap .d-header > .wrap {
     padding-left: max(12px, env(safe-area-inset-left));

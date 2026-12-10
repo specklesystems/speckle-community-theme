@@ -260,6 +260,12 @@
   box-shadow: var(--sp-shadow-lg), 0 0 0 1px var(--sp-border);
   font-size: 13px;
 
+  // Closed cards stay in the DOM at 0px tall; without this the ring draws a
+  // stray hairline across the page (seen under the /session/2fa form).
+  &:not(:has(.card-content)) {
+    box-shadow: none;
+  }
+
   .card-content {
     padding: 16px;
   }

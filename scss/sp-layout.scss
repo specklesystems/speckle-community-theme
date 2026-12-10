@@ -192,6 +192,74 @@
   }
 }
 
+// --- Two-factor page (/session/2fa) -----------------------------------------
+// frontend-3's auth card (layouts/auth.vue: UPageCard max-w-md) with its
+// verify-email code entry (text-2xl bold title, text-sm muted, xl pin input).
+// Core renders the page straight into #main-outlet with no wrapper, so the
+// outlet becomes the card only while it holds a second-factor form.
+
+#main-outlet:has(> form.totp-token, > form.backup-code-token, > #security-key) {
+  box-sizing: border-box;
+  max-width: 448px;
+  margin: 48px auto 0;
+  padding: 32px;
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-surface-0);
+  box-shadow: var(--sp-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  > h3 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--sp-text-highlighted);
+    margin: 0 0 8px;
+  }
+  > p {
+    font-size: 14px;
+    color: var(--sp-text-muted);
+    margin: 0 0 24px;
+  }
+  > p:has(.toggle-second-factor-method) {
+    font-size: 13px;
+    margin: 16px 0 0;
+  }
+  > .alert {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+  > form {
+    width: 100%;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .d-otp {
+    margin: 0 auto;
+  }
+  .d-otp-group {
+    gap: 8px;
+  }
+  .d-otp-slot {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 16px;
+    border-radius: var(--sp-radius-md);
+  }
+  form .btn-primary,
+  #security-key .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 36px;
+  }
+}
+
 // Preview notice
 .alert.alert-info.preview-theme,
 #main-outlet > .alert-info:first-child {
