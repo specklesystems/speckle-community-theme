@@ -50,7 +50,7 @@ The header button follows the look on purpose: a reader picks the Speckle they u
 3. Admin → Customize → Themes → Speckle → **Check for updates** → **Update**. Repeat for **Speckle Next**: both installs track `main`, and one left behind drifts from the other.
 
 Discourse checks for updates periodically but never applies them on its own, so step 3 is the deploy.
-`mise run build` (or `./build.sh`) still produces `.dist/speckle-theme.zip` for an emergency manual upload.
+`mise run build` still produces `.dist/speckle-theme.zip` for an emergency manual upload.
 
 ## Live configuration (10 Nov 2026)
 
