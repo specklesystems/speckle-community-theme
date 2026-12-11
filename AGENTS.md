@@ -24,7 +24,8 @@ Live configuration, theme IDs, deploy steps, rollback and branding images: `READ
 - **No sidebar toggle when docked.** From 768px the sidebar is fixed navigation, as in frontend-3; the header burger is hidden and the initializer reopens any sidebar a reader had collapsed. Below 768px Discourse undocks it and the burger is the only way in, so it stays.
 - **Header right-hand group mirrors the docs.** Search, then text links (Website, Documentation; the docs show Website, Community), then the primary pill. Keep the two sites' order, sizes and pill shape in step when either changes. Links hide below 1024px and in mobile view; the pill shrinks to the outlined cube below 768px.
 - **Plugins** (reactions, solved, assign) render their own markup inside core areas; check changes on a real post that has likes and a solution.
-- **Verify** every change in light and dark, in desktop view, mobile view, and desktop view at ~390px, across a topic list, a topic, a personal message, a profile and an admin page. Preview unreleased work as a non-default theme with `?preview_theme_id=<id>`.
+- **Two looks** (`look` setting, README "Two looks"): app mirrors speckle-server-internal frontend-3, next mirrors speckle-next frontend-3. A look-specific value is a token override under `@if $look == next`; rules stay shared. Solid fills use `--sp-primary-fill` / `--sp-on-fill`, never `--sp-primary` / `--sp-text-inverted`.
+- **Verify** every change in both looks, in light and dark, in desktop view, mobile view, and desktop view at ~390px, across a topic list, a topic, a personal message, a profile and an admin page. Preview unreleased work as a non-default theme with `?preview_theme_id=<id>`.
 - **Deploy** is a PR that raises `theme_version` in `about.json`, merged, then Check for updates in the admin (README). No direct pushes to `main`.
 - `screenshots/` is local reference only and stays out of git: it shows private Enterprise categories and admin data.
 

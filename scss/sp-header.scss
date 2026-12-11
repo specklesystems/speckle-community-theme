@@ -107,8 +107,8 @@
       min-height: 32px;
     }
     .sign-up-button {
-      background: var(--sp-primary);
-      color: var(--sp-text-inverted);
+      background: var(--sp-primary-fill);
+      color: var(--sp-on-fill);
     }
     .login-button {
       background: var(--sp-bg);
@@ -193,16 +193,16 @@
   gap: 4px;
   border: 0;
   border-radius: 12px;
-  background: var(--sp-primary);
-  color: var(--sp-text-inverted);
+  background: var(--sp-primary-fill);
+  color: var(--sp-on-fill);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   text-decoration: none;
 
   &:hover {
-    background: var(--sp-primary-hover);
-    color: var(--sp-text-inverted);
+    background: var(--sp-primary-fill-hover);
+    color: var(--sp-on-fill);
   }
 
   .speckle-app-button__cube {

@@ -53,6 +53,15 @@
   --d-tooltip-border: var(--sp-border);
 }
 
+// next: surfaces on a 6 / 10 / 12 ladder (controls, surfaces, panes) and 44px
+// pane headers (speckle-next docs/design-system README, "Radius and elevation").
+@if $look == next {
+  :root {
+    --sp-radius-lg: 10px;
+    --sp-header-height: 44px;
+  }
+}
+
 html {
   scrollbar-width: thin;
   scrollbar-color: var(--sp-scroll-thumb) transparent;

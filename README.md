@@ -25,11 +25,29 @@ Core's welcome banner (`enable_welcome_banner`, set on the Speckle theme) shows 
 
 Phones are handled responsively rather than by Discourse's mobile/desktop view, because that view comes from the user agent and iPads or "Request Desktop Website" get desktop view on a phone-sized screen. `sp-responsive.scss` keys layout on width (≤767px) and touch sizing on `pointer: coarse` (44px post controls, 16px fields so iOS doesn't zoom); at narrow widths desktop view restacks the topic list the way mobile view does.
 
+## Two looks: app and next
+
+One codebase serves both Speckle app generations. The `look` setting picks which one the forum mirrors:
+
+- **app**: app.speckle.systems (speckle-server-internal `packages/frontend-3`). The default.
+- **next**: next.speckle.systems (speckle-next `packages/frontend-3`): cool-grey surfaces, Speckle blue with white text on fills in both modes, 10px card radius, 44px header.
+
+Every look-specific value is a token override under `@if $look == next` in `common/color_definitions.scss` (colours) and `scss/sp-base.scss` (radius, header height). The rules themselves are shared, so a fix lands in both looks.
+
+Readers choose in Preferences → Interface → Theme (`/my/preferences/interface`, signed-in only). The forum has two installs of this repo, both user-selectable:
+
+| Install | `look` | `app_url` | Colour palette | Name readers see |
+| --- | --- | --- | --- | --- |
+| Speckle (#12), site default | app | https://app.speckle.systems | Speckle Light | Speckle (app.speckle.systems) |
+| Speckle Next | next | https://next.speckle.systems | Speckle Next Light | Speckle (next.speckle.systems) |
+
+The header button follows the look on purpose: a reader picks the Speckle they use, and the forum looks like it and opens it. Every other setting matches across the two. The dark palette is site-wide (Speckle Dark); the `--sp-*` tokens key on `look`, not on the palette, so next's dark mode still gets next's colours, and only core Discourse colours the theme leaves alone come from Speckle Dark. Keep the Speckle Next palettes not user-selectable, so a reader cannot pair one look with the other's palette.
+
 ## Update the live theme
 
 1. Branch, raise `theme_version` in `about.json` (x.y.z: y for anything people notice, z for fixes), open a PR. The Version check fails until it's higher than `main`'s.
 2. Merge the PR.
-3. Admin → Customize → Themes → Speckle → **Check for updates** → **Update**.
+3. Admin → Customize → Themes → Speckle → **Check for updates** → **Update**. Repeat for **Speckle Next**: both installs track `main`, and one left behind drifts from the other.
 
 Discourse checks for updates periodically but never applies them on its own, so step 3 is the deploy.
 `./build.sh` still produces `.dist/speckle-theme.zip` for an emergency manual upload.

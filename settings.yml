@@ -25,3 +25,10 @@ docs_url:
 full_bleed_layout:
   default: true
   description: Dashboard layout like frontend-3 (sidebar flush to the left edge, header spans the full width). Turn off to keep Discourse's centred layout.
+look:
+  type: enum
+  default: app
+  choices:
+    - app
+    - next
+  description: Which Speckle app the forum mirrors. "app" follows app.speckle.systems; "next" follows next.speckle.systems (cool-grey surfaces, Speckle blue, 44px header). Set on the second install only; see README.
