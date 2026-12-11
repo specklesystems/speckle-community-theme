@@ -1,0 +1,10 @@
+# A Discourse theme is SCSS, JS and YAML that the forum compiles on install, so
+# nothing is built or linted locally; build.sh only zips it, with system python3.
+
+[tasks.build]
+description = "Zip the theme into .dist/speckle-theme.zip for Admin → Customize → Themes → Install → From your device"
+run = "bash build.sh"
+
+[tasks.agents-sync]
+description = "Sync agent config (shared atlas set + agents/) into .claude/skills, .agents/skills, .mcp.json, .codex/config.toml"
+run = 'python3 "${ATLAS_ROOT:-..}/atlas/scripts/sync-agents.py" --repo .'
