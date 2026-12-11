@@ -4,7 +4,7 @@
   "authors": "Speckle",
   "about_url": "https://speckle.community",
   "license_url": null,
-  "theme_version": "0.2.0",
+  "theme_version": "0.3.0",
   "minimum_discourse_version": "3.4.0",
   "color_schemes": {
     "Speckle Light": {
@@ -34,6 +34,34 @@
       "danger": "ff6467",
       "success": "05df72",
       "love": "ff6467"
+    },
+    "Speckle Next Light": {
+      "primary": "1f2230",
+      "secondary": "ffffff",
+      "tertiary": "1852ee",
+      "quaternary": "1852ee",
+      "header_background": "fafbfc",
+      "header_primary": "1f2230",
+      "highlight": "c4d7fc",
+      "selected": "f1f5fe",
+      "hover": "f3f4f6",
+      "danger": "e83f41",
+      "success": "00b661",
+      "love": "e83f41"
+    },
+    "Speckle Next Dark": {
+      "primary": "eef0f5",
+      "secondary": "17191f",
+      "tertiary": "4e82f7",
+      "quaternary": "4e82f7",
+      "header_background": "0c0e12",
+      "header_primary": "eef0f5",
+      "highlight": "11338a",
+      "selected": "0e2355",
+      "hover": "262830",
+      "danger": "f16768",
+      "success": "40cb7c",
+      "love": "f16768"
     }
   },
   "assets": {

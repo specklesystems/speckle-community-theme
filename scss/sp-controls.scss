@@ -72,23 +72,23 @@
 #create-topic,
 .topic-footer-main-buttons .create,
 #reply-control .save-or-cancel .btn-primary {
-  background: var(--sp-primary);
-  color: var(--sp-text-inverted);
+  background: var(--sp-primary-fill);
+  color: var(--sp-on-fill);
   box-shadow: none;
 
   .d-icon {
-    color: var(--sp-text-inverted);
+    color: var(--sp-on-fill);
   }
   .discourse-no-touch &:hover,
   &:focus-visible {
-    background: var(--sp-primary-hover);
-    color: var(--sp-text-inverted);
+    background: var(--sp-primary-fill-hover);
+    color: var(--sp-on-fill);
     .d-icon {
-      color: var(--sp-text-inverted);
+      color: var(--sp-on-fill);
     }
   }
   &:active {
-    background: var(--sp-primary-hover);
+    background: var(--sp-primary-fill-hover);
   }
 }
 
@@ -284,8 +284,8 @@ label {
 
 // Counters (UBadge solid primary, pill)
 .badge-notification {
-  background: var(--sp-primary);
-  color: var(--sp-text-inverted);
+  background: var(--sp-primary-fill);
+  color: var(--sp-on-fill);
   font-size: 11px;
   font-weight: 600;
   border-radius: 9999px;

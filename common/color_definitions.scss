@@ -38,6 +38,10 @@
   --sp-primary-hover: #{dark-light-choose(#155dfc, #8ec5ff)};
   --sp-primary-soft: #{dark-light-choose(rgba(43, 127, 255, 0.1), rgba(81, 162, 255, 0.12))};
   --sp-primary-ring: #{dark-light-choose(rgba(43, 127, 255, 0.25), rgba(81, 162, 255, 0.3))};
+  // Solid fills (primary buttons, counters) and the text on them
+  --sp-primary-fill: var(--sp-primary);
+  --sp-primary-fill-hover: var(--sp-primary-hover);
+  --sp-on-fill: var(--sp-text-inverted);
   --sp-error: #{dark-light-choose(#fb2c36, #ff6467)};
   --sp-error-soft: #{dark-light-choose(rgba(251, 44, 54, 0.1), rgba(255, 100, 103, 0.12))};
   --sp-success: #{dark-light-choose(#00c950, #05df72)};
@@ -56,4 +60,53 @@
   --sp-shadow-md: #{dark-light-choose(0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 4px 6px -1px rgba(0, 0, 0, 0.4))};
   --sp-shadow-lg: #{dark-light-choose(0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.5))};
   --sp-code-bg: #{dark-light-choose(#ffffff, #0f0f11)};
+}
+
+// next.speckle.systems (speckle-next packages/frontend-3/assets/css/main.css).
+// Next stacks the sidebar on the frame (its surface-0) and the page on a pane
+// (its surface-1), so those two swap against the app mapping above; cards are
+// its surface-card. Fills stay brand blue under white text in both modes.
+@if $look == next {
+  :root {
+    --sp-bg: #{dark-light-choose(#ffffff, #17191f)};
+    --sp-bg-muted: #{dark-light-choose(#f5f6f8, #16181d)};
+    --sp-bg-elevated: #{dark-light-choose(#e6e8ee, #1b1d24)};
+    --sp-bg-accented: #{dark-light-choose(#e2e4ea, #3b3f4a)};
+    --sp-bg-inverted: #{dark-light-choose(#1f2230, #eef0f5)};
+
+    --sp-surface-0: #{dark-light-choose(#fafbfc, #0c0e12)};
+    --sp-surface-1: #{dark-light-choose(#f2f3f6, #08090c)};
+    --sp-surface-2: #{dark-light-choose(#ffffff, #101216)};
+
+    --sp-border: #{dark-light-choose(rgba(16, 24, 56, 0.09), rgba(190, 205, 255, 0.09))};
+    --sp-border-muted: #{dark-light-choose(rgba(16, 24, 56, 0.09), rgba(190, 205, 255, 0.09))};
+    --sp-border-accented: #{dark-light-choose(rgba(16, 24, 56, 0.16), rgba(190, 205, 255, 0.13))};
+
+    --sp-text: #{dark-light-choose(#5c6272, #8a90a0)};
+    --sp-text-highlighted: #{dark-light-choose(#1f2230, #eef0f5)};
+    --sp-text-toned: #{dark-light-choose(#1f2230, #eef0f5)};
+    --sp-text-muted: #{dark-light-choose(#5c6272, #8a90a0)};
+    --sp-text-dimmed: #{dark-light-choose(#9fa3b0, #525766)};
+    --sp-text-inverted: #{dark-light-choose(#ffffff, #1f2230)};
+    --sp-header-link: #{dark-light-choose(#3f4453, #b8bcc9)};
+    --sp-header-link-hover: #{dark-light-choose(#1f2230, #eef0f5)};
+
+    --sp-primary: #{dark-light-choose(#1852ee, #4e82f7)};
+    --sp-primary-hover: #{dark-light-choose(#0d42d6, #93b5fa)};
+    --sp-primary-soft: #{dark-light-choose(rgba(50, 107, 246, 0.12), rgba(91, 133, 255, 0.15))};
+    --sp-primary-ring: #{dark-light-choose(rgba(50, 107, 246, 0.35), rgba(91, 133, 255, 0.42))};
+    --sp-primary-fill: #326bf6;
+    --sp-primary-fill-hover: #1852ee;
+    --sp-on-fill: #ffffff;
+    --sp-error: #{dark-light-choose(oklch(62% 0.205 25), oklch(68.5% 0.17 22.5))};
+    --sp-success: #{dark-light-choose(oklch(68% 0.175 153), oklch(75% 0.165 154))};
+    --sp-warning: #{dark-light-choose(oklch(77% 0.155 82), oklch(81.5% 0.16 86))};
+    --sp-warning-text: #{dark-light-choose(oklch(51% 0.135 55), oklch(81% 0.125 84))};
+
+    --sp-overlay: #{dark-light-choose(rgba(230, 232, 238, 0.75), rgba(0, 0, 0, 0.6))};
+    --sp-row-hover: #{dark-light-choose(rgba(243, 244, 246, 0.7), rgba(38, 40, 48, 0.7))};
+    --sp-scroll-thumb: #{dark-light-choose(#d3d6de, #2c2f38)};
+    --sp-scroll-thumb-hover: #{dark-light-choose(#9fa3b0, #3b3f4a)};
+    --sp-code-bg: #{dark-light-choose(#ffffff, #101216)};
+  }
 }

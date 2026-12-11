@@ -365,15 +365,15 @@ body.no-ember .omniauth-confirm {
     min-height: 36px;
     justify-content: center;
     border-radius: var(--sp-radius-md);
-    background: var(--sp-primary);
-    color: var(--sp-text-inverted);
+    background: var(--sp-primary-fill);
+    color: var(--sp-on-fill);
     font-size: 14px;
     font-weight: 500;
 
     &:hover,
     &:focus-visible {
-      background: var(--sp-primary-hover);
-      color: var(--sp-text-inverted);
+      background: var(--sp-primary-fill-hover);
+      color: var(--sp-on-fill);
     }
   }
 }
